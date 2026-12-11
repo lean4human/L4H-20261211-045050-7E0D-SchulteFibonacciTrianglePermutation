@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-045050-7E0D-SchulteFibonacciTrianglePermutation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $F$ be the Fibonacci sequence with $F(0)=0$, $F(1)=1$, and $F(j+2)=F(j+1)+F(j)$ for all integers $j\\geq 0$. For each integer $n\\geq 1$, let $i>1$ be the unique integer with $F(i)\\leq n<F(i+1)$. For each integer $k$ with $1\\leq k\\leq n$, define\n\n$$\nT(n,k)=F(i-1)^2+1-\\bigl((i-1)\\bmod 2\\bigr)\n +(n-F(i))F(i-2)+(k-1)F(i-1).\n$$\n\nThe conjecture is that reading the rows in increasing order of $n$, and each row in increasing order of $k$, gives a permutation of the positive integers. In other words, every entry is positive, and for every positive integer $m$ there is exactly one pair $(n,k)$ with $1\\leq k\\leq n$ and $T(n,k)=m$.",
+          "title": "Schulte’s permutation conjecture for the Fibonacci triangle in OEIS A385590",
+          "value": "The conjecture asks whether the explicit triangular array enumerates all positive integers exactly once when read by rows."
+        },
+        "zh": {
+          "statement": "设 $F$ 是斐波那契数列，满足 $F(0)=0$、$F(1)=1$，且对所有整数 $j\\geq 0$ 有 $F(j+2)=F(j+1)+F(j)$。对每个整数 $n\\geq 1$，取满足 $F(i)\\leq n<F(i+1)$ 的唯一整数 $i>1$。对每个满足 $1\\leq k\\leq n$ 的整数 $k$，定义\n\n$$\nT(n,k)=F(i-1)^2+1-\\bigl((i-1)\\bmod 2\\bigr)\n +(n-F(i))F(i-2)+(k-1)F(i-1).\n$$\n\n猜想按 $n$ 递增逐行读取，并在每行内按 $k$ 递增读取，所得数列是正整数的一个排列。也就是说，三角形的每一项都是正整数，而且对每个正整数 $m$，恰好有一对 $(n,k)$ 满足 $1\\leq k\\leq n$ 且 $T(n,k)=m$。",
+          "title": "Schulte 关于 OEIS A385590 斐波那契三角形的排列猜想",
+          "value": "猜想询问按行读取该显式定义的三角形，所得数列是否恰好一次遍历每个正整数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Werner Schulte"
+        ],
+        "locator": "The Comments field of OEIS entry A385590.",
+        "path": "README.md",
+        "prior_credit": "Werner Schulte defined the Fibonacci triangle and proposed the permutation conjecture in the original OEIS entry.",
+        "revision": "d0fd114b2c8b0ac35edf43177416d118a3e2aab4",
+        "sha256": "f9e8f1930c2a6a34a93ba413d19a3a353a87da621592113b9e21aa580eae1316"
+      },
+      "state": "preparing",
+      "target_digest": "4e6ff16419bded61903d162bf7750b58fcc4005110757fc7ee54366cf4791556"
+    }
+  }
 }
