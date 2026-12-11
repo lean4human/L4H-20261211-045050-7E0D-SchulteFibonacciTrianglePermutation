@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $F$ be the Fibonacci sequence with $F(0)=0$, $F(1)=1$, and $F(j+2)=F(j+1)+F(j)$ for all integers $j\\geq 0$.",
+      "id": "fibonacci-sequence",
+      "lean_fragment": "    (Nat.fib (i - 1) : ℤ) ^ 2 + 1 - ((i - 1) % 2 : ℕ) +\n      ((n : ℤ) - Nat.fib i) * Nat.fib (i - 2) +\n      ((k : ℤ) - 1) * Nat.fib (i - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\geq 1$, let $i>1$ be the unique integer with $F(i)\\leq n<F(i+1)$.",
+      "id": "fibonacci-row-index",
+      "lean_fragment": "  let entry (n k : ℕ) : ℤ :=\n    let i := Nat.greatestFib n\n    (Nat.fib (i - 1) : ℤ) ^ 2 + 1 - ((i - 1) % 2 : ℕ) +",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nT(n,k)=F(i-1)^2+1-\\bigl((i-1)\\bmod 2\\bigr)\n +(n-F(i))F(i-2)+(k-1)F(i-1).\n$$",
+      "id": "integer-cell-formula",
+      "lean_fragment": "  let entry (n k : ℕ) : ℤ :=\n    let i := Nat.greatestFib n\n    (Nat.fib (i - 1) : ℤ) ^ 2 + 1 - ((i - 1) % 2 : ℕ) +\n      ((n : ℤ) - Nat.fib i) * Nat.fib (i - 2) +\n      ((k : ℤ) - 1) * Nat.fib (i - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The remainder $\\bmod 2$ is the least nonnegative remainder on division by two. Triangle entries are evaluated in the integers.",
+      "id": "remainder-and-integer-arithmetic",
+      "lean_fragment": "  let entry (n k : ℕ) : ℤ :=\n    let i := Nat.greatestFib n\n    (Nat.fib (i - 1) : ℤ) ^ 2 + 1 - ((i - 1) % 2 : ℕ) +\n      ((n : ℤ) - Nat.fib i) * Nat.fib (i - 2) +\n      ((k : ℤ) - 1) * Nat.fib (i - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture is that reading the rows in increasing order of $n$, and each row in increasing order of $k$, gives a permutation of the positive integers. In other words, every entry is positive",
+      "id": "positive-valid-cells",
+      "lean_fragment": "(∀ n k : ℕ, 1 ≤ k → k ≤ n → 0 < entry n k) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every positive integer $m$ there is exactly one pair $(n,k)$ with $1\\leq k\\leq n$ and $T(n,k)=m$.",
+      "id": "unique-cell-for-every-positive-integer",
+      "lean_fragment": "∀ m : ℤ, 0 < m →\n      ∃! cell : {p : ℕ × ℕ // 1 ≤ p.2 ∧ p.2 ≤ p.1},\n        entry cell.val.1 cell.val.2 = m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d0fd114b2c8b0ac35edf43177416d118a3e2aab4",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition specifies the Fibonacci index and the integer value for each valid cell. It requires every cell to be positive and each positive integer to occur in exactly one cell.",
+      "credit": "Werner Schulte defined the triangle and stated the permutation conjecture in the Comments field of his July 2025 entry in the On-Line Encyclopedia of Integer Sequences.",
+      "motivation": "Schulte used consecutive Fibonacci numbers to divide the rows into intervals and gave an explicit arithmetic progression in each row. The question is whether all those rows together enumerate the positive integers exactly once.",
+      "statement": "Let $F$ be the Fibonacci sequence with $F(0)=0$, $F(1)=1$, and $F(j+2)=F(j+1)+F(j)$ for all integers $j\\geq 0$. For each integer $n\\geq 1$, let $i>1$ be the unique integer with $F(i)\\leq n<F(i+1)$. For each integer $k$ with $1\\leq k\\leq n$, define\n\n$$\nT(n,k)=F(i-1)^2+1-\\bigl((i-1)\\bmod 2\\bigr)\n +(n-F(i))F(i-2)+(k-1)F(i-1).\n$$\n\nThe conjecture is that reading the rows in increasing order of $n$, and each row in increasing order of $k$, gives a permutation of the positive integers. In other words, every entry is positive, and for every positive integer $m$ there is exactly one pair $(n,k)$ with $1\\leq k\\leq n$ and $T(n,k)=m$.",
+      "title": "Schulte’s permutation conjecture for the Fibonacci triangle in OEIS A385590"
+    },
+    "zh": {
+      "contribution": "Lean 命题指定每个合法格所用的斐波那契下标及其整数值，要求所有格值为正，并要求每个正整数在恰好一个合法格出现。",
+      "credit": "维尔纳·舒尔特在二零二五年七月提交的整数数列在线百科全书条目中定义了该三角形，并在评论栏提出排列猜想。",
+      "motivation": "舒尔特用相邻斐波那契数划分三角形的行，并显式给出每行的等差数列。猜想询问按行汇集这些数值后，每个正整数是否恰好出现一次。",
+      "statement": "设 $F$ 是斐波那契数列，满足 $F(0)=0$、$F(1)=1$，且对所有整数 $j\\geq 0$ 有 $F(j+2)=F(j+1)+F(j)$。对每个整数 $n\\geq 1$，取满足 $F(i)\\leq n<F(i+1)$ 的唯一整数 $i>1$。对每个满足 $1\\leq k\\leq n$ 的整数 $k$，定义\n\n$$\nT(n,k)=F(i-1)^2+1-\\bigl((i-1)\\bmod 2\\bigr)\n +(n-F(i))F(i-2)+(k-1)F(i-1).\n$$\n\n猜想按 $n$ 递增逐行读取，并在每行内按 $k$ 递增读取，所得数列是正整数的一个排列。也就是说，三角形的每一项都是正整数，而且对每个正整数 $m$，恰好有一对 $(n,k)$ 满足 $1\\leq k\\leq n$ 且 $T(n,k)=m$。",
+      "title": "Schulte 关于 OEIS A385590 斐波那契三角形的排列猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-045050-7E0D-SchulteFibonacciTrianglePermutation",
+  "review_scope": {
+    "boundary_cases": "The first row uses Fibonacci interval index two and its first column has entry one. Interval left endpoints belong to their new row block, and the right endpoints are excluded. Both column bounds are inclusive.",
+    "correspondence": {
+      "conclusion": "Every valid cell has positive value, and for every positive integer there is exactly one valid cell with that value.",
+      "correspondence": "Row order and increasing column order list each valid pair once. Thus the pair of Lean conjuncts expresses that the resulting sequence is a bijection onto the positive integers.",
+      "definitions": "Mathlib supplies the ordinary Fibonacci sequence and its lower inverse. Integer subtraction and multiplication give the cell value, with a natural remainder modulo two.",
+      "hypotheses": "Rows and columns are integers whose indices satisfy one through the row length. The interval index is determined by the row. A value queried in the second conjunct must be a positive integer.",
+      "reviewer": "site-review-YzTG2L29z-t9Lx6KBezSwFUkBtChai7ytkD2eElJ90c",
+      "scope": "The target is the permutation claim in the Comments field. The distinct Formula field asks for a rowwise alternating binomial sum and has its own upstream proof.",
+      "source_statement": "Werner Schulte asks in the OEIS Comments field whether his triangle read by rows gives a permutation of the natural numbers, with the sequence and the first row starting at one."
+    },
+    "dependencies": "The frozen file imports only Mathlib and defines the entry locally. The fixed upstream index lemma independently confirms the interpretation of the lower Fibonacci inverse.",
+    "domains": "Natural numbers index the cells, integer arithmetic evaluates their entries, and the value quantifier is restricted to positive integers. The two column inequalities imply a positive row index.",
+    "nonvacuity": "The valid cell domain contains the first row and first column. The value quantifier includes one and all larger positive integers, with no finite upper limit.",
+    "preparer": "site-publication-d0fd114b2c8b0ac35edf43177416d118a3e2aab4",
+    "reviewer": "site-review-YzTG2L29z-t9Lx6KBezSwFUkBtChai7ytkD2eElJ90c",
+    "source_sha256": "f9e8f1930c2a6a34a93ba413d19a3a353a87da621592113b9e21aa580eae1316",
+    "target_digest": "4e6ff16419bded61903d162bf7750b58fcc4005110757fc7ee54366cf4791556"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Werner Schulte"
+    ],
+    "locator": "The Comments field of OEIS entry A385590.",
+    "path": "README.md",
+    "prior_credit": "Werner Schulte defined the Fibonacci triangle and proposed the permutation conjecture in the original OEIS entry.",
+    "revision": "d0fd114b2c8b0ac35edf43177416d118a3e2aab4",
+    "sha256": "f9e8f1930c2a6a34a93ba413d19a3a353a87da621592113b9e21aa580eae1316"
+  },
+  "source_digest": "f9e8f1930c2a6a34a93ba413d19a3a353a87da621592113b9e21aa580eae1316",
+  "sources": {
+    "README.md": {
+      "sha256": "f9e8f1930c2a6a34a93ba413d19a3a353a87da621592113b9e21aa580eae1316"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let entry (n k : ℕ) : ℤ :=\n    let i := Nat.greatestFib n\n    (Nat.fib (i - 1) : ℤ) ^ 2 + 1 - ((i - 1) % 2 : ℕ) +\n      ((n : ℤ) - Nat.fib i) * Nat.fib (i - 2) +\n      ((k : ℤ) - 1) * Nat.fib (i - 1)\n  (∀ n k : ℕ, 1 ≤ k → k ≤ n → 0 < entry n k) ∧\n    ∀ m : ℤ, 0 < m →\n      ∃! cell : {p : ℕ × ℕ // 1 ≤ p.2 ∧ p.2 ≤ p.1},\n        entry cell.val.1 cell.val.2 = m\n",
+    "state": "preparing",
+    "target_digest": "4e6ff16419bded61903d162bf7750b58fcc4005110757fc7ee54366cf4791556"
+  },
+  "target_id": "proposition"
+}

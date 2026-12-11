@@ -24,6 +24,30 @@
           "value": "猜想询问按行读取该显式定义的三角形，所得数列是否恰好一次遍历每个正整数。"
         }
       },
+      "review": {
+        "boundary_cases": "The first row uses Fibonacci interval index two and its first column has entry one. Interval left endpoints belong to their new row block, and the right endpoints are excluded. Both column bounds are inclusive.",
+        "correspondence": {
+          "conclusion": "Every valid cell has positive value, and for every positive integer there is exactly one valid cell with that value.",
+          "correspondence": "Row order and increasing column order list each valid pair once. Thus the pair of Lean conjuncts expresses that the resulting sequence is a bijection onto the positive integers.",
+          "definitions": "Mathlib supplies the ordinary Fibonacci sequence and its lower inverse. Integer subtraction and multiplication give the cell value, with a natural remainder modulo two.",
+          "hypotheses": "Rows and columns are integers whose indices satisfy one through the row length. The interval index is determined by the row. A value queried in the second conjunct must be a positive integer.",
+          "reviewer": "site-review-YzTG2L29z-t9Lx6KBezSwFUkBtChai7ytkD2eElJ90c",
+          "scope": "The target is the permutation claim in the Comments field. The distinct Formula field asks for a rowwise alternating binomial sum and has its own upstream proof.",
+          "source_statement": "Werner Schulte asks in the OEIS Comments field whether his triangle read by rows gives a permutation of the natural numbers, with the sequence and the first row starting at one."
+        },
+        "dependencies": "The frozen file imports only Mathlib and defines the entry locally. The fixed upstream index lemma independently confirms the interpretation of the lower Fibonacci inverse.",
+        "domains": "Natural numbers index the cells, integer arithmetic evaluates their entries, and the value quantifier is restricted to positive integers. The two column inequalities imply a positive row index.",
+        "evidence": {
+          "audit_sha256": "398f8c16b824f623fd19b34c85c2298857908b6553d3aefe26821a4fb3a2c094",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cead539ff325d79de8bdb7c069d810d823ff70031bbae1ddbc8c781cd63d8adb"
+        },
+        "nonvacuity": "The valid cell domain contains the first row and first column. The value quantifier includes one and all larger positive integers, with no finite upper limit.",
+        "preparer": "site-publication-d0fd114b2c8b0ac35edf43177416d118a3e2aab4",
+        "reviewer": "site-review-YzTG2L29z-t9Lx6KBezSwFUkBtChai7ytkD2eElJ90c",
+        "source_sha256": "f9e8f1930c2a6a34a93ba413d19a3a353a87da621592113b9e21aa580eae1316",
+        "target_digest": "4e6ff16419bded61903d162bf7750b58fcc4005110757fc7ee54366cf4791556"
+      },
       "source": {
         "authors": [
           "Werner Schulte"
@@ -34,7 +58,7 @@
         "revision": "d0fd114b2c8b0ac35edf43177416d118a3e2aab4",
         "sha256": "f9e8f1930c2a6a34a93ba413d19a3a353a87da621592113b9e21aa580eae1316"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4e6ff16419bded61903d162bf7750b58fcc4005110757fc7ee54366cf4791556"
     }
   }
