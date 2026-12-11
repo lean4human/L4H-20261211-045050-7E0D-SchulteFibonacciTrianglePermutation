@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "In the first row the inverse index is two, so the formula uses Fibonacci indices zero and one.",
+      "clause": "fibonacci-sequence",
+      "conclusion": "The entries use the same Fibonacci sequence as the one named and indexed in the source.",
+      "definitions": "Mathlib Nat.fib uses the zero and one initial values and the two preceding terms, as in the linked Fibonacci entry.",
+      "dependencies": "The frozen file imports the Mathlib definition of Nat.fib and coerces its values to integers where used in entries.",
+      "hypotheses": "The recurrence starts at index zero, and all Fibonacci indices used in valid rows are nonnegative.",
+      "nonvacuity": "The first valid row uses the two initial Fibonacci values, and arbitrarily large rows also use the recurrence.",
+      "quantifiers": "The recurrence applies to each nonnegative index of the sequence used by every cell.",
+      "scope_and_credit": "Schulte identifies the standard Fibonacci sequence in the description of his original triangle.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The interval includes its lower endpoint and excludes its upper endpoint. The inverse chooses index two for row one.",
+      "clause": "fibonacci-row-index",
+      "conclusion": "For a positive row the selected index exceeds one and satisfies both interval bounds uniquely.",
+      "definitions": "Nat.greatestFib selects the largest Fibonacci index whose value is at most the row number.",
+      "dependencies": "The fixed upstream row_index_spec certifies the interpretation for positive rows. The target uses only the Mathlib lower inverse.",
+      "hypotheses": "Every valid cell forces a positive row number through its positive column bounded above by the row.",
+      "nonvacuity": "Row one lies in a Fibonacci interval, and the fixed index lemma applies to every larger row as well.",
+      "quantifiers": "Each positive row determines a single interval index, which is used throughout the whole row.",
+      "scope_and_credit": "The lower Fibonacci inverse is explicitly given in the description of Schulte’s triangle.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both offsets vanish in the first cell. Its value is one, in agreement with the first source row.",
+      "clause": "integer-cell-formula",
+      "conclusion": "The definition yields the original integer entry with the same sign, square, parity term, and two offset terms.",
+      "definitions": "The square uses the predecessor Fibonacci value. The parity term is subtracted, and the row and column offsets multiply the indicated Fibonacci values.",
+      "dependencies": "The fixed upstream definition T has the same entry expression. The target uses a local definition with Mathlib arithmetic.",
+      "hypotheses": "The inverse index is at least two on valid rows. The inner Fibonacci indices therefore agree with ordinary subtraction.",
+      "nonvacuity": "The expression applies to the listed sample cells and continues as one definition for all rows.",
+      "quantifiers": "The entry expression is evaluated at each row and column satisfying the triangle domain.",
+      "scope_and_credit": "The explicit triangle formula belongs to Schulte and is recorded in the sequence description and program.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At interval index two the residue is one, and at interval index three the residue is zero.",
+      "clause": "remainder-and-integer-arithmetic",
+      "conclusion": "The resulting value is an integer, with the residue subtracted from the constant term in the required order.",
+      "definitions": "Natural remainder modulo two gives the least nonnegative residue of the predecessor of the interval index, then it is used in an integer difference.",
+      "dependencies": "The type of the local entry and the casts of row and column indices fix integer arithmetic outside natural indexing and remainder.",
+      "hypotheses": "Because the interval index exceeds one, its predecessor in the residue computation is a nonnegative integer.",
+      "nonvacuity": "The first and second rows use those two interval indices, so both residue cases occur on valid cells.",
+      "quantifiers": "The same residue convention and integer entry arithmetic apply to every valid cell.",
+      "scope_and_credit": "The description and PARI program for Schulte’s triangle specify the same parity adjustment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first column and last column are included in every row. Row one has a single valid cell, of value one.",
+      "clause": "positive-valid-cells",
+      "conclusion": "The first conjunct requires every valid entry to be strictly positive, giving the codomain of the permutation.",
+      "definitions": "A valid cell is a column from one through its row number. Its value is the locally defined integer entry.",
+      "dependencies": "The first conjunct uses the local entry definition and integer order from Mathlib.",
+      "hypotheses": "The lower column bound and the row upper bound include both endpoints and imply a positive row.",
+      "nonvacuity": "The domain has at least one cell in each positive row, so the universal quantifier ranges over infinitely many cells.",
+      "quantifiers": "The universal claim applies to every pair of natural numbers satisfying the two column inequalities.",
+      "scope_and_credit": "The requirement that every entry belong to the positive integers follows from Schulte’s row-read permutation claim and one-based sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value one is covered by the quantifier and the first cell has value one. The claim applies equally to arbitrarily large positive values.",
+      "clause": "unique-cell-for-every-positive-integer",
+      "conclusion": "The entry of the unique witness is the prescribed integer. This expresses both full coverage and absence of repeated values.",
+      "definitions": "The subtype contains exactly the natural pairs satisfying both inclusive column bounds. Its value projection gives the two coordinates.",
+      "dependencies": "The target uses Lean unique existence on the subtype. Proof irrelevance means the bound proofs do not distinguish two copies of the same pair.",
+      "hypotheses": "The tested value is a strictly positive integer, and each witness has a positive column bounded above by the row.",
+      "nonvacuity": "Both the number one and the first cell are present in the stated domains. The unique-existence assertion must hold for the full value domain.",
+      "quantifiers": "For every positive integer value, Lean requires existence and uniqueness of a valid row and column pair giving that value.",
+      "scope_and_credit": "This is the row permutation conjecture from Schulte’s Comments field. The separate weighted sum has its own proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cead539ff325d79de8bdb7c069d810d823ff70031bbae1ddbc8c781cd63d8adb",
+  "repository": "lean4human/L4H-20261211-045050-7E0D-SchulteFibonacciTrianglePermutation",
+  "reviewer_operation": "site-review-YzTG2L29z-t9Lx6KBezSwFUkBtChai7ytkD2eElJ90c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS Comments field gives one permutation conjecture for the triangle defined above it. The Examples start at row one and list all columns from one through the row length. The frozen manuscript and Lean target agree on the Fibonacci recurrence, the unique left-closed Fibonacci interval, the integer entry and its parity remainder, positive entries for all valid cells, and the unique attainment of every positive integer. Reading the finite rows in order enumerates the valid pairs once each. The separate conjecture in the Formula field has its own claim and proof.",
+  "source_digest": "f9e8f1930c2a6a34a93ba413d19a3a353a87da621592113b9e21aa580eae1316",
+  "target_id": "proposition"
+}
